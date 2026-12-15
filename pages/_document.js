@@ -22,12 +22,6 @@ export default function Document() {
         <meta name="twitter:title" content={SiteConfig.title} />
         <meta name="twitter:description" content={SiteConfig.description} />
 
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6334314630314298"
-          crossOrigin="anonymous"
-        />
-
         <link
           rel="icon"
           href={`${process.env.NEXT_PUBLIC_BASE_PATH}/images/logo.svg`}
