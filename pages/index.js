@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 
@@ -54,10 +54,7 @@ const HomePage = () => {
   return (
     <Layout>
       <Head>
-        <title>
-          {router.query.tag ? router.query.tag : 'Questions'} - Clone of
-          Stackoverflow
-        </title>
+        <title>{`${router.query.tag ?? 'Questions'} - Clone of Stackoverflow`}</title>
       </Head>
 
       <PageTitle

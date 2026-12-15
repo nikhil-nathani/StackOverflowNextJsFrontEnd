@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect } from 'react'
+import { createContext, useState, useEffect } from 'react'
 
 const AuthContext = createContext()
 const { Provider } = AuthContext
@@ -11,6 +11,8 @@ const AuthProvider = ({ children }) => {
     const userInfo = localStorage.getItem('userInfo')
     const expiresAt = localStorage.getItem('expiresAt')
 
+    // localStorage only exists in the browser, so this has to wait until after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setAuthState({
       token,
       expiresAt,

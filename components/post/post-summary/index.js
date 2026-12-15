@@ -1,7 +1,8 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
-import formatDistanceToNowStrict from 'date-fns/formatDistanceToNowStrict'
+import Image from 'next/image'
+import { formatDistanceToNowStrict } from 'date-fns'
 
 import { AuthContext } from '../../../store/auth'
 import { FetchContext } from '../../../store/fetch'
@@ -51,13 +52,13 @@ const PostSummary = ({
             ))}
           </div>
           <div className={styles.userDetails}>
-            <Link href="/users/[user]" as={`/users/${author.username}`}>
-              <a>
-                <img
-                  src={`https://secure.gravatar.com/avatar/${author.id}?s=32&d=identicon`}
-                  alt={author.username}
-                />
-              </a>
+            <Link href={`/users/${author.username}`}>
+              <Image
+                src={`https://secure.gravatar.com/avatar/${author.id}?s=32&d=identicon`}
+                alt={author.username}
+                width={32}
+                height={32}
+              />
             </Link>
             <div className={styles.info}>
               <span>
@@ -66,9 +67,7 @@ const PostSummary = ({
                   addSuffix: true
                 })}
               </span>
-              <Link href="/users/[user]" as={`/users/${author.username}`}>
-                <a>{author.username}</a>
-              </Link>
+              <Link href={`/users/${author.username}`}>{author.username}</Link>
             </div>
           </div>
         </div>

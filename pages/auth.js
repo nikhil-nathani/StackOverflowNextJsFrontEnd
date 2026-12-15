@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from 'react'
+import { useContext, useEffect } from 'react'
 import { useRouter } from 'next/router'
 
 import { AuthContext } from '../store/auth'
@@ -9,9 +9,11 @@ const Login = () => {
   const { isAuthenticated } = useContext(AuthContext)
   const router = useRouter()
 
+  const authenticated = isAuthenticated()
+
   useEffect(() => {
-    isAuthenticated() && router.replace('/')
-  }, [isAuthenticated()])
+    if (authenticated) router.replace('/')
+  }, [authenticated, router])
 
   return (
     <div className="auth-container">

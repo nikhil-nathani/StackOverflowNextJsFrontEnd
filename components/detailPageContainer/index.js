@@ -1,5 +1,3 @@
-import React from 'react'
-
 import CONST from '../../constants'
 import useWindowSize from '../../hooks/useWindowSize'
 

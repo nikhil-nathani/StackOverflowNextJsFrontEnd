@@ -1,6 +1,6 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import Link from 'next/link'
-import format from 'date-fns/format'
+import { format } from 'date-fns'
 
 import { AuthContext } from '../../../../store/auth'
 import { FetchContext } from '../../../../store/fetch'
@@ -36,8 +36,11 @@ const CommentItem = ({
   return (
     <div className={styles.commentContainer}>
       <p>{children} –</p> &nbsp;
-      <Link href="/users/[user]" as={`/users/${author}`}>
-        <a className={isOwner ? styles.owner : undefined}>{author}</a>
+      <Link
+        href={`/users/${author}`}
+        className={isOwner ? styles.owner : undefined}
+      >
+        {author}
       </Link>
       &nbsp;
       <p className={styles.dateText}>

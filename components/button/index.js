@@ -1,4 +1,3 @@
-import React from 'react'
 import Link from 'next/link'
 import cn from 'classnames'
 
@@ -6,8 +5,8 @@ import styles from './button.module.css'
 
 const LinkButton = ({ href, children, ...props }) => {
   return (
-    <Link href={href} as={href}>
-      <a {...props}>{children}</a>
+    <Link href={href} {...props}>
+      {children}
     </Link>
   )
 }

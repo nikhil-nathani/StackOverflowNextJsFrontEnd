@@ -1,4 +1,4 @@
-import React, { useEffect, useContext } from 'react'
+import { useEffect, useContext } from 'react'
 import Link from 'next/link'
 import cn from 'classnames'
 
@@ -18,19 +18,15 @@ const Header = ({ className, ...props }) => {
   const { handleComponentVisible } = useContext(ModalContext)
   const { isAuthenticated, authState, logout } = useContext(AuthContext)
 
-  const {
-    ref,
-    toggleRef,
-    isComponentVisible,
-    setIsComponentVisible
-  } = useComponentVisible(false)
+  const { ref, toggleRef, isComponentVisible, setIsComponentVisible } =
+    useComponentVisible(false)
   const size = useWindowSize()
 
   useEffect(() => {
     if (size.width > CONST.MOBILE_SIZE) {
       setIsComponentVisible(false)
     }
-  }, [size])
+  }, [size.width, setIsComponentVisible])
 
   return (
     <header className={cn(styles.header, className)} {...props}>
@@ -55,11 +51,8 @@ const Header = ({ className, ...props }) => {
           <div className={styles.userInfo}>
             <p>
               Welcome{' '}
-              <Link
-                href="/users/[user]"
-                as={`/users/${authState.userInfo.username}`}
-              >
-                <a>{authState.userInfo.username}!</a>
+              <Link href={`/users/${authState.userInfo.username}`}>
+                {authState.userInfo.username}!
               </Link>
             </p>
             <a onClick={() => logout()}>log out</a>

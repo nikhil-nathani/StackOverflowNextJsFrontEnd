@@ -1,5 +1,3 @@
-import React from 'react'
-
 import styles from './question-ask-view.module.css'
 
 const QuestionAskView = ({ children }) => {

@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import Head from 'next/head'
 import Router from 'next/router'
 import NProgress from 'nprogress'
 
@@ -13,7 +14,6 @@ import AuthForms from '../components/authForm'
 
 import '../styles/variables.css'
 import '../styles/nprogress.css'
-import 'react-tagsinput/react-tagsinput.css'
 import '../styles/app.css'
 
 Router.events.on('routeChangeStart', () => NProgress.start())
@@ -21,11 +21,8 @@ Router.events.on('routeChangeComplete', () => NProgress.done())
 Router.events.on('routeChangeError', () => NProgress.done())
 
 function MyApp({ Component, pageProps }) {
-  const {
-    ref,
-    isComponentVisible,
-    setIsComponentVisible
-  } = useComponentVisible(false)
+  const { ref, isComponentVisible, setIsComponentVisible } =
+    useComponentVisible(false)
 
   const [authScreen, setAuthScreen] = useState(null)
 
@@ -38,6 +35,9 @@ function MyApp({ Component, pageProps }) {
     <ModalContext.Provider
       value={{ ref, handleComponentVisible, setIsComponentVisible }}
     >
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
       <AuthProvider>
         <FetchProvider>
           <TagProvider>

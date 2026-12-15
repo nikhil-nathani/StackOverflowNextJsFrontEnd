@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from 'react'
+import { createContext, useContext } from 'react'
 import axios from 'axios'
 import { AuthContext } from './auth'
 import { baseURL } from '../util/fetcher'

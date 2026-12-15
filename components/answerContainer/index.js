@@ -1,5 +1,3 @@
-import React from 'react'
-
 import ButtonGroup from '../buttonGroup'
 
 import styles from './answerContainer.module.css'

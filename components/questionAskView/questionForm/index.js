@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react'
+import { useState, useContext } from 'react'
 import { useRouter } from 'next/router'
 import { Formik } from 'formik'
 import * as Yup from 'yup'
@@ -42,7 +42,7 @@ const QuestionForm = () => {
           .min(30, 'Body must be at least 30 characters.')
           .max(30000, 'Body cannot be longer than 30000 characters.'),
         tags: Yup.array()
-          .required('Please enter at least one tag.')
+          .min(1, 'Please enter at least one tag.')
           .max(5, 'Please enter no more than 5 tags.')
           .of(Yup.string().max(15, 'Tag cannot be longer than 15 characters. '))
       })}
@@ -87,7 +87,6 @@ const QuestionForm = () => {
             <TagInput
               label="Tags"
               inputInfo="Add up to 5 tags to describe what your question is about"
-              type="text"
               name="tags"
               value={values.tags}
               onChange={(e) => setFieldValue('tags', e, true)}

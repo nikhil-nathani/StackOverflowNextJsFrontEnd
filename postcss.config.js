@@ -1,16 +1,10 @@
 module.exports = {
   plugins: {
+    // Makes the @custom-media breakpoints visible to every CSS module.
+    '@csstools/postcss-global-data': {
+      files: ['styles/custom-media.css']
+    },
     'postcss-nested': {},
-    'postcss-custom-media': {
-      importFrom: [
-        {
-          customMedia: { '--m': '(min-width: 640px)' }
-        },
-        ,
-        {
-          customMedia: { '--t': '(min-width: 980px)' }
-        }
-      ]
-    }
+    'postcss-custom-media': {}
   }
 }

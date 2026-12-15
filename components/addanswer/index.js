@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react'
+import { useState, useContext } from 'react'
 import Link from 'next/link'
 import { Formik } from 'formik'
 import * as Yup from 'yup'
@@ -83,9 +83,7 @@ const AddAnswer = ({ id, tags, setQuestion }) => {
               <Tag key={tag}>{tag}</Tag>
             ))}
             or &nbsp;
-            <Link href="/questions/ask" as="/questions/ask">
-              <a>ask your own question.</a>
-            </Link>
+            <Link href="/questions/ask">ask your own question.</Link>
           </h3>
         </form>
       )}

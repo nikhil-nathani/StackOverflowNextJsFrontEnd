@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react'
+import { useState, useContext } from 'react'
 import { Formik } from 'formik'
 import * as Yup from 'yup'
 
@@ -43,7 +43,7 @@ const SignupForm = () => {
           .min(6, 'Must be at least 6 characters long')
           .max(50, 'Must be at most 50 characters long'),
         passwordConfirmation: Yup.string().oneOf(
-          [Yup.ref('password'), null],
+          [Yup.ref('password')],
           'Passwords must match'
         )
       })}

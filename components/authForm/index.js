@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import Head from 'next/head'
 
 import { Logo } from '../icons'
@@ -13,9 +13,7 @@ const AuthForms = ({ screen = 'signup' }) => {
   return (
     <div className={styles.authModal}>
       <Head>
-        <title>
-          {form == 'login' ? 'Log In' : 'Sign Up'} - Clone of Stackoverflow
-        </title>
+        <title>{`${form === 'login' ? 'Log In' : 'Sign Up'} - Clone of Stackoverflow`}</title>
       </Head>
 
       <Logo className={styles.logo} />

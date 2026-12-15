@@ -1,6 +1,6 @@
-import React from 'react'
 import Link from 'next/link'
-import formatDistanceToNowStrict from 'date-fns/formatDistanceToNowStrict'
+import Image from 'next/image'
+import { formatDistanceToNowStrict } from 'date-fns'
 import slug from 'slug'
 
 import Tag from '../../tag'
@@ -17,8 +17,8 @@ const QuestionSummary = ({
 }) => {
   return (
     <div className={styles.container}>
-      <Link href="/questions/[slug]" as={`/questions/${id}-${slug(title)}`}>
-        <a className={styles.link}>{title}</a>
+      <Link href={`/questions/${id}-${slug(title)}`} className={styles.link}>
+        {title}
       </Link>
       <div className={styles.excerpt}>{children}</div>
       <div className={styles.footer}>
@@ -28,13 +28,13 @@ const QuestionSummary = ({
           ))}
         </div>
         <div className={styles.userDetails}>
-          <Link href="/users/[user]" as={`/users/${author.username}`}>
-            <a>
-              <img
-                src={`https://secure.gravatar.com/avatar/${author.id}?s=32&d=identicon`}
-                alt={author.username}
-              />
-            </a>
+          <Link href={`/users/${author.username}`}>
+            <Image
+              src={`https://secure.gravatar.com/avatar/${author.id}?s=32&d=identicon`}
+              alt={author.username}
+              width={32}
+              height={32}
+            />
           </Link>
           <div className={styles.info}>
             <span>
@@ -43,9 +43,7 @@ const QuestionSummary = ({
                 addSuffix: true
               })}
             </span>
-            <Link href="/users/[user]" as={`/users/${author.username}`}>
-              <a>{author.username}</a>
-            </Link>
+            <Link href={`/users/${author.username}`}>{author.username}</Link>
           </div>
         </div>
       </div>

@@ -1,5 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Head from 'next/head'
+import { useRouter } from 'next/router'
+
+import SiteConfig from '../../site.config'
 
 import { publicFetch } from '../../util/fetcher'
 
@@ -26,7 +29,7 @@ const QuestionDetail = ({ questionId, title }) => {
     }
 
     fetchQuestion()
-  }, [])
+  }, [questionId])
 
   const handleSorting = () => {
     switch (answerSortType) {
@@ -41,13 +44,13 @@ const QuestionDetail = ({ questionId, title }) => {
     }
   }
 
-  const isClient = typeof window === 'object'
+  const router = useRouter()
 
   return (
     <Layout extra={false}>
       <Head>
         <title>{title}</title>
-        <link rel="canonical" href={isClient && window.location.href}></link>
+        <link rel="canonical" href={SiteConfig.siteUrl + router.asPath} />
       </Head>
 
       <PageTitle title={title} button />
@@ -95,7 +98,7 @@ const QuestionDetail = ({ questionId, title }) => {
 
             {question.answers.length > 0 && (
               <AnswerContainer
-                answersCount={question.answers.length}
+                answerCount={question.answers.length}
                 answerSortType={answerSortType}
                 setAnswerSortType={setAnswersSortType}
               >
@@ -158,7 +161,7 @@ export async function getServerSideProps(context) {
   const slug = context.params.slug
   const questionId = slug.split('-').shift()
   const title = slug
-    ?.substr(slug.indexOf('-') + 1)
+    .slice(slug.indexOf('-') + 1)
     .split('-')
     .join(' ')
 
