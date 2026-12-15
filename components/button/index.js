@@ -3,46 +3,48 @@ import cn from 'classnames'
 
 import styles from './button.module.css'
 
-const LinkButton = ({ href, children, ...props }) => {
-  return (
-    <Link href={href} {...props}>
-      {children}
-    </Link>
-  )
-}
-
-const BaseButton = ({ children, ...props }) => {
-  return (
-    <button type="button" {...props}>
-      {children}
-    </button>
-  )
-}
-
 const Button = ({
-  primary,
-  secondary,
+  variant = 'secondary',
+  size = 'md',
+  icon = false,
   full = false,
   isLoading = false,
-  children,
   className,
+  children,
+  href,
+  type = 'button',
+  disabled,
   ...props
 }) => {
-  const Comp = props.href ? LinkButton : BaseButton
+  const classes = cn(
+    styles.button,
+    styles[variant],
+    size === 'sm' && styles.sm,
+    icon && styles.icon,
+    full && styles.full,
+    isLoading && styles.loading,
+    className
+  )
+
+  if (href) {
+    return (
+      <Link href={href} className={classes} {...props}>
+        {children}
+      </Link>
+    )
+  }
+
   return (
-    <Comp
-      className={cn(
-        styles.button,
-        primary && styles.primary,
-        secondary && styles.secondary,
-        full && styles.full,
-        isLoading && styles.isLoading,
-        className
-      )}
+    <button
+      type={type}
+      className={classes}
+      disabled={disabled || isLoading}
+      aria-busy={isLoading || undefined}
       {...props}
     >
+      {isLoading && <span className={styles.spinner} aria-hidden="true" />}
       {children}
-    </Comp>
+    </button>
   )
 }
 

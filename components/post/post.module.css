@@ -1,0 +1,245 @@
+.post {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  padding: 24px 0 28px;
+
+  @media (--m) {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+.answer {
+  border-top: 1px solid var(--border);
+}
+
+.voteColumn {
+  @media (--m) {
+    position: sticky;
+    top: calc(var(--header-h) + 20px);
+    align-self: start;
+  }
+}
+
+.vote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.voteButton {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  transition:
+    background-color var(--fade),
+    color var(--fade),
+    transform 120ms var(--ease-out);
+
+  & svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2.25;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--surface-3);
+    color: var(--fg);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  &:disabled {
+    cursor: progress;
+  }
+
+  @media (--m) {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+.up,
+.up:hover:not(:disabled) {
+  background: var(--accent-fill);
+  color: var(--accent-fill-fg);
+}
+
+.down,
+.down:hover:not(:disabled) {
+  background: var(--down-soft);
+  color: var(--down);
+  box-shadow: inset 0 0 0 1px var(--down);
+}
+
+.score {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+
+  @media (--m) {
+    font-size: 1.25rem;
+  }
+}
+
+.negative {
+  color: var(--down);
+}
+
+.content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.questionBody {
+  @media (--m) {
+    font-size: 1.0625rem;
+  }
+}
+
+.tags {
+  margin-top: -4px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+  margin-left: -10px;
+}
+
+.comments {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.commentList {
+  align-self: stretch;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.comment {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted);
+
+  & code {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.8125rem;
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--fg);
+  }
+}
+
+.commentMeta {
+  color: var(--subtle);
+
+  & time {
+    font-size: 0.8125rem;
+  }
+}
+
+.commentAuthor {
+  font-weight: 500;
+  color: var(--fg);
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.commentAsker {
+  padding: 0 6px;
+  border-radius: 999px;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+
+.textButton {
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.8125rem;
+  color: var(--subtle);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--fg);
+  }
+
+  .comments > & {
+    margin-left: 0;
+  }
+}
+
+.addCommentButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 8px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--subtle);
+
+  &:hover {
+    color: var(--fg);
+    background: var(--surface-2);
+  }
+
+  & svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.addComment {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.addCommentActions {
+  display: flex;
+  gap: 6px;
+}

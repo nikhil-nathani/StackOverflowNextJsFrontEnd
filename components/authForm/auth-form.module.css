@@ -1,0 +1,57 @@
+.auth {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.switch {
+  align-self: stretch;
+
+  & button {
+    flex: 1;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  & button[type='submit'] {
+    margin-top: 4px;
+  }
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.8125rem;
+  color: var(--muted);
+
+  & strong {
+    color: var(--warn);
+    font-weight: 600;
+  }
+}

@@ -1,117 +1,173 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Head from 'next/head'
+import Link from 'next/link'
 import { useRouter } from 'next/router'
+import { Inbox, Plus, SearchX, X } from 'lucide-react'
 
-import { publicFetch } from '../util/fetcher'
+import useApi from '../hooks/useApi'
 
 import Layout from '../components/layout'
-import QuestionWrapper from '../components/question/question-wrapper'
-import QuestionStats from '../components/question/questionStats'
-import QuestionSummary from '../components/question/questionSummary'
-import PageTitle from '../components/pageTitle'
-import ButtonGroup from '../components/buttonGroup'
-import { Spinner } from '../components/icons'
+import PageHeader from '../components/pageHeader'
+import Segmented from '../components/segmented'
+import Button from '../components/button'
+import { QuestionList, QuestionListSkeleton } from '../components/question'
+import { EmptyState, ErrorState } from '../components/states'
+import { AboutCard, PopularTags, QuestionLinks } from '../components/rail'
+import { plural } from '../util/format'
+
+import styles from '../styles/pages.module.css'
+
+const SORTS = {
+  Newest: (a, b) => new Date(b.created) - new Date(a.created),
+  Votes: (a, b) => b.score - a.score,
+  Views: (a, b) => b.views - a.views,
+  Unanswered: (a, b) => new Date(b.created) - new Date(a.created)
+}
+
+const matches = (q, query) => {
+  const needle = query.toLowerCase()
+  return (
+    q.title.toLowerCase().includes(needle) ||
+    q.text.toLowerCase().includes(needle) ||
+    q.tags.some((t) => t.includes(needle))
+  )
+}
 
 const HomePage = () => {
   const router = useRouter()
+  const [sort, setSort] = useState('Newest')
 
-  const [questions, setQuestions] = useState(null)
-  const [sortType, setSortType] = useState('Votes')
+  const tag = typeof router.query.tag === 'string' ? router.query.tag : null
+  const search = typeof router.query.q === 'string' ? router.query.q.trim() : ''
+  const path = !router.isReady
+    ? null
+    : tag
+      ? `/questions/${encodeURIComponent(tag)}`
+      : '/question'
+  const { data, error, reload } = useApi(path)
 
-  useEffect(() => {
-    const fetchQuestion = async () => {
-      const { data } = await publicFetch.get('/question')
-      setQuestions(data)
-    }
+  let questions = data ? [...data] : null
+  if (questions && search)
+    questions = questions.filter((q) => matches(q, search))
+  if (questions && sort === 'Unanswered')
+    questions = questions.filter((q) => !q.answers.length)
+  questions?.sort(SORTS[sort])
 
-    const fetchQuestionByTag = async () => {
-      const { data } = await publicFetch.get(`/questions/${router.query.tag}`)
-      setQuestions(data)
-    }
+  const answered = data?.filter((q) => q.answers.length).length ?? 0
+  const unanswered = (data ?? []).filter((q) => !q.answers.length).slice(0, 4)
 
-    if (router.query.tag) {
-      fetchQuestionByTag()
-    } else {
-      fetchQuestion()
-    }
-  }, [router.query.tag])
+  const title = tag ? (
+    <>
+      Questions tagged <span className="mark">{tag}</span>
+    </>
+  ) : search ? (
+    <>
+      Results for <span className="mark">{search}</span>
+    </>
+  ) : (
+    <>
+      All <span className="mark">questions</span>
+    </>
+  )
 
-  const handleSorting = () => {
-    switch (sortType) {
-      case 'Votes':
-        return (a, b) => b.score - a.score
-      case 'Views':
-        return (a, b) => b.views - a.views
-      case 'Newest':
-        return (a, b) => new Date(b.created) - new Date(a.created)
-      case 'Oldest':
-        return (a, b) => new Date(a.created) - new Date(b.created)
-      default:
-        break
-    }
-  }
+  const description = data
+    ? `${plural(data.length, 'question')}, ${answered} answered.`
+    : 'Loading questions…'
+
+  const clearFilter = (
+    <Link href="/" className={styles.filter}>
+      {tag ? `tag: ${tag}` : `search: ${search}`}
+      <X aria-hidden="true" />
+      <span className="visually-hidden">Clear filter</span>
+    </Link>
+  )
 
   return (
-    <Layout>
+    <Layout
+      rail={
+        <>
+          <PopularTags />
+          {data && (
+            <QuestionLinks
+              title="Waiting for an answer"
+              questions={unanswered}
+              empty="Every question here has an answer."
+            />
+          )}
+          <AboutCard questions={tag || search ? null : data} />
+        </>
+      }
+    >
       <Head>
-        <title>{`${router.query.tag ?? 'Questions'} - Clone of Stackoverflow`}</title>
+        <title>{`${tag ? `[${tag}] questions` : search ? `“${search}”` : 'Questions'} · Heap`}</title>
       </Head>
 
-      <PageTitle
-        title={
-          router.query.tag
-            ? `Questions tagged [${router.query.tag}]`
-            : 'All Questions'
+      <PageHeader
+        eyebrow={tag ? 'Tag' : search ? 'Search' : 'Questions'}
+        title={title}
+        description={description}
+        actions={
+          <Button
+            variant="primary"
+            href="/questions/ask"
+            className={styles.askButton}
+          >
+            <Plus aria-hidden="true" />
+            Ask a question
+          </Button>
         }
-        button
-        borderBottom={false}
       />
 
-      <ButtonGroup
-        borderBottom
-        buttons={['Votes', 'Views', 'Newest', 'Oldest']}
-        selected={sortType}
-        setSelected={setSortType}
-      />
-
-      {!questions && (
-        <div className="loading">
-          <Spinner />
+      <div className={styles.toolbar}>
+        <div className={styles.toolbarLeft}>
+          {(tag || search) && clearFilter}
+          {questions && (
+            <p className={styles.count} aria-live="polite">
+              Showing {plural(questions.length, 'question')}
+            </p>
+          )}
         </div>
-      )}
+        <Segmented
+          label="Sort questions"
+          options={Object.keys(SORTS)}
+          value={sort}
+          onChange={setSort}
+        />
+      </div>
 
-      {questions
-        ?.sort(handleSorting())
-        .map(
-          ({
-            id,
-            votes,
-            answers,
-            views,
-            title,
-            text,
-            tags,
-            author,
-            created
-          }) => (
-            <QuestionWrapper key={id}>
-              <QuestionStats
-                voteCount={votes.length}
-                answerCount={answers.length}
-                view={views}
-              />
-              <QuestionSummary
-                id={id}
-                title={title}
-                tags={tags}
-                author={author}
-                createdTime={created}
-              >
-                {text}
-              </QuestionSummary>
-            </QuestionWrapper>
-          )
-        )}
+      {error ? (
+        <ErrorState
+          title="Could not load questions"
+          error={error}
+          onRetry={reload}
+        />
+      ) : !questions ? (
+        <QuestionListSkeleton />
+      ) : questions.length === 0 ? (
+        <EmptyState
+          icon={search ? SearchX : Inbox}
+          title={
+            sort === 'Unanswered' && data.length
+              ? 'Nothing is waiting for an answer'
+              : search
+                ? `No questions match “${search}”`
+                : tag
+                  ? `No questions tagged ${tag} yet`
+                  : 'No questions yet'
+          }
+          action={
+            <Button variant="primary" href="/questions/ask">
+              Ask the first one
+            </Button>
+          }
+        >
+          {search
+            ? 'Try fewer words, or a tag name.'
+            : 'Questions show up here as soon as someone asks.'}
+        </EmptyState>
+      ) : (
+        <QuestionList questions={questions} activeTag={tag} />
+      )}
     </Layout>
   )
 }

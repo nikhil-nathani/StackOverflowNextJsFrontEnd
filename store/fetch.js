@@ -1,50 +1,25 @@
-import { createContext, useContext } from 'react'
-import axios from 'axios'
+import { createContext, useContext, useMemo } from 'react'
+
 import { AuthContext } from './auth'
-import { baseURL } from '../util/fetcher'
+import { createClient } from '../util/fetcher'
 
 const FetchContext = createContext()
 const { Provider } = FetchContext
 
 const FetchProvider = ({ children }) => {
   const { authState } = useContext(AuthContext)
+  const token = authState.token
 
-  const authAxios = axios.create({
-    baseURL
-  })
-
-  authAxios.interceptors.request.use(
-    (config) => {
-      config.headers.Authorization = `Bearer ${authState.token}`
+  const authAxios = useMemo(() => {
+    const client = createClient()
+    client.interceptors.request.use((config) => {
+      config.headers.Authorization = `Bearer ${token}`
       return config
-    },
-    (error) => {
-      return Promise.reject(error)
-    }
-  )
+    })
+    return client
+  }, [token])
 
-  authAxios.interceptors.response.use(
-    (response) => {
-      return response
-    },
-    (error) => {
-      const code = error && error.response ? error.response.status : 0
-      if (code === 401 || code === 403) {
-        console.log('error code', code)
-      }
-      return Promise.reject(error)
-    }
-  )
-
-  return (
-    <Provider
-      value={{
-        authAxios
-      }}
-    >
-      {children}
-    </Provider>
-  )
+  return <Provider value={{ authAxios }}>{children}</Provider>
 }
 
 export { FetchContext, FetchProvider }

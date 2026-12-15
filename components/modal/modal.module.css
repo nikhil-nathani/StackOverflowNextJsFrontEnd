@@ -1,60 +1,60 @@
-.modal {
-  position: fixed;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9000;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background-color: rgba(12, 13, 14, 0.5);
-  animation: modal 0.3s ease;
-}
+.dialog {
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: var(--shadow-pop);
 
-@keyframes modal {
-  0% {
-    opacity: 0;
+  &[open] {
+    animation: enter 200ms var(--ease-out);
   }
-  100% {
-    opacity: 1;
+
+  &::backdrop {
+    background: rgb(5 5 8 / 0.6);
+    backdrop-filter: blur(2px);
   }
 }
 
-.modalDialog {
+.panel {
   position: relative;
-  z-index: 9001;
-  max-width: 600px;
-  min-width: 292px;
-  max-height: 100%;
-  padding: 50px;
-  border-radius: 7px;
-  background-color:rgb(179, 178, 178);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.09), 0 3px 8px rgba(0, 0, 0, 0.09),
-    0 4px 13px rgba(0, 0, 0, 0.13);
-  animation: modalDialog 0.5s ease;
+  padding: 28px 24px 24px;
+
+  @media (--m) {
+    padding: 32px;
+  }
 }
 
-.closeButton {
+.close {
   position: absolute;
-  top: 0px;
-  right: 0px;
-  width: 40px;
-  height: 40px;
-  border-top-right-radius: 7px;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
 
-  svg {
-    font-size: 20px;
+  &:hover {
+    color: var(--fg);
+    background: var(--surface-2);
+  }
+
+  & svg {
+    width: 18px;
+    height: 18px;
   }
 }
 
-@keyframes modalDialog {
-  0% {
+@keyframes enter {
+  from {
     opacity: 0;
-    transform: translateY(-15px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(8px) scale(0.98);
   }
 }

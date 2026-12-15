@@ -1,0 +1,132 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(60rem 40rem at 0% 0%, var(--accent-soft), transparent 60%),
+    var(--bg);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--header-h);
+  padding: 0 16px;
+
+  @media (--m) {
+    padding: 0 32px;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  display: grid;
+  gap: 40px;
+  align-items: center;
+
+  @media (--m) {
+    padding: 32px 32px 80px;
+  }
+
+  @media (--t) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 420px);
+    gap: 80px;
+  }
+}
+
+.pitch {
+  display: none;
+
+  @media (--t) {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--subtle);
+}
+
+.headline {
+  font-size: clamp(2.5rem, 3vw + 1rem, 3.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  max-width: 16ch;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0;
+  margin-top: 12px;
+  list-style: none;
+  max-width: 44ch;
+
+  & li {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 8px;
+  }
+}
+
+.num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: var(--accent);
+  padding-top: 2px;
+}
+
+.pointTitle {
+  font-weight: 600;
+}
+
+.pointText {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 28px 22px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+
+  @media (--m) {
+    padding: 36px;
+  }
+}

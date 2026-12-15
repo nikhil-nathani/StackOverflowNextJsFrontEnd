@@ -1,5 +1,5 @@
 import { createContext } from 'react'
 
-const StoreContext = createContext()
+const ModalContext = createContext({ openAuth: () => {}, closeAuth: () => {} })
 
-export default StoreContext
+export default ModalContext

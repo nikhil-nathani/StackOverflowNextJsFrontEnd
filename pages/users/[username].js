@@ -1,26 +1,20 @@
-import Head from 'next/head'
+import UserProfile from '../../components/userProfile'
 
-import Layout from '../../components/layout'
+const UserPage = ({ username }) => <UserProfile username={username} />
 
-const UserDetail = ({ username }) => {
-  return (
-    <Layout extra={false}>
-      <Head>
-        <title>{`${username} - Users - Clone of Stackoverflow`}</title>
-      </Head>
-
-      <h1 style={{ fontSize: 200 }}>Under Construction</h1>
-    </Layout>
-  )
-}
-
-export async function getServerSideProps(context) {
-  const username = context.params.username
-  return {
-    props: {
-      username
+export async function getStaticPaths() {
+  if (process.env.STATIC_EXPORT) {
+    const { seedUsernames } = await import('../../util/demo/seed')
+    return {
+      paths: seedUsernames.map((username) => ({ params: { username } })),
+      fallback: false
     }
   }
+  return { paths: [], fallback: 'blocking' }
 }
 
-export default UserDetail
+export async function getStaticProps({ params }) {
+  return { props: { username: params.username } }
+}
+
+export default UserPage

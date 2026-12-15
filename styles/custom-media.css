@@ -1,2 +1,4 @@
+@custom-media --s (min-width: 480px);
 @custom-media --m (min-width: 640px);
 @custom-media --t (min-width: 980px);
+@custom-media --d (min-width: 1200px);

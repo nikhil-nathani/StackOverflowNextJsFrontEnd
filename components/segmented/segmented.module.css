@@ -1,0 +1,35 @@
+.group {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.item {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  transition:
+    background-color var(--fade),
+    color var(--fade);
+
+  &:hover {
+    color: var(--fg);
+  }
+}
+
+.active {
+  background: var(--surface-3);
+  color: var(--fg);
+  box-shadow: var(--shadow-card);
+}
